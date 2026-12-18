@@ -1,0 +1,92 @@
+[
+  {
+    "id": "t1",
+    "type": "tab",
+    "label": "Inspection to 8D"
+  },
+  {
+    "id": "i1",
+    "type": "inject",
+    "z": "t1",
+    "name": "bore diameter (fail)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "once": false,
+    "payloadType": "json",
+    "payload": "{\"line\":\"L2\",\"station\":\"OP20\",\"part\":\"HSG-114\",\"lot\":\"2412-07\",\"check\":\"bore diameter\",\"value\":25.043,\"min\":25.000,\"max\":25.021,\"unit\":\"mm\",\"sop\":\"SOP-OP20 rev C\"}",
+    "x": 160,
+    "y": 80,
+    "wires": [
+      [
+        "n1"
+      ]
+    ]
+  },
+  {
+    "id": "i2",
+    "type": "inject",
+    "z": "t1",
+    "name": "visual (pass)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payloadType": "json",
+    "payload": "{\"line\":\"L2\",\"station\":\"OP30\",\"check\":\"burr visual\",\"result\":\"OK\"}",
+    "x": 150,
+    "y": 140,
+    "wires": [
+      [
+        "n1"
+      ]
+    ]
+  },
+  {
+    "id": "n1",
+    "type": "8d-capa",
+    "z": "t1",
+    "name": "",
+    "window": 20,
+    "escalate": 3,
+    "cooldown": 0,
+    "team": "",
+    "format": "both",
+    "x": 360,
+    "y": 110,
+    "wires": [
+      [
+        "d1"
+      ],
+      [
+        "d2"
+      ]
+    ]
+  },
+  {
+    "id": "d1",
+    "type": "debug",
+    "z": "t1",
+    "name": "8D draft",
+    "active": true,
+    "complete": "payload",
+    "x": 540,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "d2",
+    "type": "debug",
+    "z": "t1",
+    "name": "passed",
+    "active": true,
+    "complete": "true",
+    "x": 540,
+    "y": 140,
+    "wires": []
+  }
+]

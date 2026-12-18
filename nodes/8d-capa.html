@@ -1,0 +1,46 @@
+<script type="text/javascript">
+  RED.nodes.registerType("8d-capa", {
+    category: "function",
+    color: "#E2D96E",
+    defaults: {
+      name: { value: "" },
+      window: { value: 20, validate: RED.validators.number() },
+      escalate: { value: 3, validate: RED.validators.number() },
+      cooldown: { value: 0, validate: RED.validators.number() },
+      team: { value: "" },
+      format: { value: "both" }
+    },
+    inputs: 1,
+    outputs: 2,
+    outputLabels: ["8D / CAPA draft (fail)", "passed checks"],
+    icon: "alert.svg",
+    label: function () { return this.name || "8D CAPA"; },
+    paletteLabel: "8D CAPA"
+  });
+</script>
+
+<script type="text/html" data-template-name="8d-capa">
+  <div class="form-row"><label for="node-input-name"><i class="fa fa-tag"></i> Name</label><input type="text" id="node-input-name"></div>
+  <div class="form-row"><label for="node-input-window">Window</label><input type="number" id="node-input-window" style="width:80px"> checks per characteristic</div>
+  <div class="form-row"><label for="node-input-escalate">High priority</label><input type="number" id="node-input-escalate" style="width:80px"> fails in window</div>
+  <div class="form-row"><label for="node-input-cooldown">Cooldown</label><input type="number" id="node-input-cooldown" style="width:80px"> minutes between reports for the same check (0 = every fail)</div>
+  <div class="form-row"><label for="node-input-team">D1 team</label><input type="text" id="node-input-team" placeholder="QA lead, Supervisor, Process eng."></div>
+  <div class="form-row"><label for="node-input-format">Output</label>
+    <select id="node-input-format"><option value="both">object + markdown</option><option value="json">object only</option><option value="markdown">markdown only</option></select></div>
+</script>
+
+<script type="text/html" data-help-name="8d-capa">
+  <p>Turns failed inspection / checklist results into an 8D (CAPA) report draft.</p>
+  <h3>Input</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">object | array</span></dt>
+    <dd>One check or an array of checks: <code>{line, station, part, lot, check, value, min, max, unit, sop, operator}</code>.
+    A check fails when <code>value</code> is outside <code>min</code>/<code>max</code>, when <code>pass</code> is false, or when <code>result</code> is NG / NOK / FAIL / REJECT.</dd>
+  </dl>
+  <h3>Outputs</h3>
+  <ol class="node-ports">
+    <li>8D draft<dl class="message-properties"><dt>payload <span class="property-type">object</span></dt><dd>D1-D8 sections, priority (low / medium / high by repeat fails in the window) and <code>markdown</code>. <code>msg.topic</code> is the 8D id.</dd></dl></li>
+    <li>Passed checks<dl class="message-properties"><dt>payload</dt><dd>The checks that passed; <code>msg.fpy</code> is first-pass yield since deploy.</dd></dl></li>
+  </ol>
+  <p>No network calls. History is kept in node context.</p>
+</script>

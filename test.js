@@ -1,0 +1,15 @@
+const assert = require("assert");
+let Node;
+const ctx = {}; const sent = []; let statusLast;
+const RED = { nodes: { createNode(n) { n._h = {}; n.on = (e, f) => (n._h[e] = f); n.context = () => ({ get: k => ctx[k], set: (k, v) => (ctx[k] = v) }); n.status = s => (statusLast = s); n.error = e => { throw e; }; }, registerType(t, f) { Node = f; } }, util: { cloneMessage: m => JSON.parse(JSON.stringify(m)) } };
+require("./nodes/8d-capa.js")(RED);
+const n = {}; Node.call(n, { window: 5, escalate: 3, cooldown: 0, team: "", format: "both" });
+const run = p => { let out; n._h.input({ payload: p }, o => (out = o), e => { if (e) throw e; }); return out; };
+const bad = { line: "L2", station: "OP20", check: "bore diameter", value: 25.043, min: 25, max: 25.021, unit: "mm", sop: "SOP-OP20 rev C", lot: "2412-07" };
+let o = run(bad);
+assert(o[0] && !o[1]); assert.strictEqual(o[0].payload.priority, "low"); assert(/above USL by 0.022 mm/.test(o[0].payload.D2_problem.how_big)); assert(/D3 Containment/.test(o[0].payload.markdown)); assert(/^8D-/.test(o[0].topic));
+o = run({ line: "L2", station: "OP30", check: "burr visual", result: "OK" }); assert(!o[0] && o[1]); assert.strictEqual(o[1].fpy, 50);
+run(bad); o = run(bad); assert.strictEqual(o[0].payload.priority, "high");
+o = run([{ check: "a", result: "NG" }, { check: "b", value: 1, min: 0, max: 2 }]); assert(o[0] && o[1]); assert.strictEqual(o[1].payload.length, 1);
+const m = {}; Node.call(m, { format: "markdown" }); let mo; m._h.input({ payload: { check: "x", pass: false } }, x => (mo = x), () => {}); assert(typeof mo[0].payload === "string");
+console.log("ok", statusLast.text);
