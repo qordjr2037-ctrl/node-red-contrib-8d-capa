@@ -1,5 +1,8 @@
 # node-red-contrib-8d-capa
 
+> **5-Second Live Browser Demo (Zero Install / Zero Signup):** [Try the Interactive 8D CAPA & IATF 16949 Generator](https://qordjr2037-ctrl.github.io/workflow-playbooks/8d-capa/?utm_source=node-red&utm_medium=readme) · [Try 2 Free Shop-Floor SOP Runs (60s automated delivery, no card)](https://4eok.185.8.106.224.sslip.io/h/N104?utm_source=node-red&utm_medium=readme)
+
+
 A Node-RED node that turns failed inspection and checklist results into an **8D / CAPA report draft**.
 
 Feed it gauge readings, PLC/SPC values or operator checklist answers. When a value is outside its limits (or the result is NG / NOK / FAIL / REJECT) it emits a structured 8D draft:
