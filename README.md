@@ -1,6 +1,6 @@
 # node-red-contrib-8d-capa
 
-> **5-Second Live Browser Demo (Zero Install / Zero Signup):** [Try the Interactive 8D CAPA & IATF 16949 Generator](https://qordjr2037-ctrl.github.io/workflow-playbooks/8d-capa/?utm_source=node-red&utm_medium=readme) · [Try 2 Free Shop-Floor SOP Runs (60s automated delivery, no card)](https://4eok.185.8.106.224.sslip.io/h/N104?utm_source=node-red&utm_medium=readme)
+> **5-Second Live Browser Demo (Zero Install / Zero Signup):** [Try the Interactive 8D CAPA & IATF 16949 Generator](https://qordjr2037-ctrl.github.io/workflow-playbooks/8d-capa/?utm_source=node-red&utm_medium=readme) · [Try 2 Free Shop-Floor SOP Runs (prefilled example, 1 click, no card)](https://4eok.185.8.106.224.sslip.io/tools/workflow-playbooks/n104-try-free/?utm_source=node-red-readme-top)
 
 
 A Node-RED node that turns failed inspection and checklist results into an **8D / CAPA report draft**.
@@ -45,7 +45,7 @@ Example flow: Import > Examples > node-red-contrib-8d-capa > inspection-to-8d.
 
 ## Need the SOP itself?
 
-The containment and D7 steps point at the station SOP / work instruction. If you do not have a current one, **LineDoc** writes print-ready SOPs with safety, PPE, quality checkpoints, a reaction plan and operator sign-off from a plain process description: 2 free runs, then US$149/month per plant - https://4eok.185.8.106.224.sslip.io/h/N104?utm_source=node-red
+The containment and D7 steps point at the station SOP / work instruction. If you do not have a current one, **LineDoc** writes print-ready SOPs with safety, PPE, quality checkpoints, a reaction plan and operator sign-off from a plain process description: 2 free runs, then US$149/month per plant. 1-click free run with a prefilled CNC example: https://4eok.185.8.106.224.sslip.io/tools/workflow-playbooks/n104-try-free/?utm_source=node-red
 
 ## License
 
